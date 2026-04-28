@@ -4,10 +4,81 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>React-prosjekt</title>
+    <title>React-prosjekt ⚡</title>
+
+    <style>
+      /* Lite “pre-React” glow-univers */
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: radial-gradient(circle at 20% 20%, #7c3aed, transparent 40%),
+                    radial-gradient(circle at 80% 30%, #06b6d4, transparent 45%),
+                    radial-gradient(circle at 50% 80%, #f97316, transparent 40%),
+                    #0b0b12;
+        color: white;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      #root {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .boot {
+        text-align: center;
+        animation: floatIn 1.2s ease-out;
+      }
+
+      .logo {
+        font-size: 3rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        background: linear-gradient(90deg, #a78bfa, #22d3ee, #fb7185);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .sub {
+        opacity: 0.8;
+        margin-top: 10px;
+        font-size: 1rem;
+      }
+
+      .glow {
+        width: 180px;
+        height: 180px;
+        background: radial-gradient(circle, rgba(255,255,255,0.25), transparent 60%);
+        border-radius: 50%;
+        margin: 30px auto 0;
+        filter: blur(2px);
+        animation: pulse 2s infinite ease-in-out;
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.6; }
+        50% { transform: scale(1.2); opacity: 1; }
+      }
+
+      @keyframes floatIn {
+        from { transform: translateY(20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+    </style>
   </head>
+
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Dette vises bare før React starter -->
+      <div class="boot">
+        <div class="logo">⚡ React Universe</div>
+        <div class="sub">Laster kreativiteten...</div>
+        <div class="glow"></div>
+      </div>
+    </div>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
